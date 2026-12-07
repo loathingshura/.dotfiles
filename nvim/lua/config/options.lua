@@ -1,0 +1,9 @@
+vim.wo.number = true
+vim.wo.relativenumber = true
+vim.opt.scrolloff = 6
+vim.opt.wrap = true
+vim.opt.linebreak = true
+vim.opt.breakindent = true
+vim.opt.undofile = true
+vim.opt.clipboard = "unnamedplus"
+vim.opt.spell = false

@@ -1,0 +1,106 @@
+[colors]
+background = #000000
+dark-grey = #5c5c5c
+foreground = #FFFFFF
+
+[bar/example]
+monitor = ${env:MONITOR:}
+width = 100%
+height = 22
+fixed-center = true
+top = yes
+
+line-size = 1
+line-color = #dfdfdf
+
+padding-left = 1
+padding-right = 1
+
+font-0 = JetBrainsMono Nerd Font:pixelsize=9;3
+
+modules-left = i3
+modules-center = date
+modules-right = systray pulseaudio
+
+wm-restack = i3
+
+cursor-click = pointer
+
+[module/systray]
+type = internal/tray
+tray-spacing = 0px
+tray-padding = 2px
+
+[module/pulseaudio]
+type = internal/pulseaudio
+use-ui-max = false
+interval = 2
+label-volume-foreground = ${colors.dark-grey}
+click-right = ghostty -e pulsemixer
+
+[module/i3]
+type = internal/i3
+format = <label-state> <label-mode>
+index-sort = true
+wrapping-scroll = false
+strip-wsnumbers = false
+enable-click = false
+enable-scroll = false
+
+label-mode = %mode%
+label-mode-padding = 1
+
+; focused = Active workspace on focused monitor
+label-focused = %index%
+label-focused-foreground = ${colors.background}
+label-focused-background = ${colors.dark-grey}
+label-focused-padding = 1
+
+; unfocused = Inactive workspace on any monitor
+label-unfocused = %index%
+label-unfocused-padding = ${self.label-focused-padding}
+label-unfocused-foreground = ${colors.dark-grey}
+label-unfocused-background = ${colors.background}
+
+; visible = Active workspace on unfocused monitor
+label-visible = %index%
+label-visible-foreground = ${self.label-focused-background}
+label-visible-background = ${self.label-focused-foreground}
+label-visible-padding = ${self.label-focused-padding}
+
+; urgent = Workspace with urgency hint set
+label-urgent = %index%
+label-urgent-foreground = ${colors.foreground}
+label-urgent-padding = 1
+
+; Separator in between workspaces
+label-separator-foreground = #fff
+
+[module/date]
+type = internal/date
+interval = 1
+
+time = "%A %d %I:%M:%S %P"
+
+format-prefix = ""
+format-prefix-foreground = ${colors.foreground-alt}
+format-prefix-background = ${colors.background-alt}
+
+label = %time%
+label-foreground = ${colors.dark-grey}
+label-background = ${colors.background-alt}
+
+[settings]
+throttle-output = 5
+throttle-output-for = 10
+;throttle-input-for = 30
+screenchange-reload = true
+compositing-background = over
+compositing-foreground = over
+compositing-overline = over
+compositing-border = over
+
+[global/wm]
+margin-top = 3
+margin-bottom = 3
+
